@@ -1,0 +1,21 @@
+name: swiftroute
+version: "1.0.0"
+config-version: 2
+
+profile: swiftroute
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  swiftroute:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: analytics
+      +materialized: table

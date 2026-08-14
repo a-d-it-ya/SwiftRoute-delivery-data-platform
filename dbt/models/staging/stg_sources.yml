@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: customers
+      - name: drivers
+      - name: vehicles
+      - name: warehouses
+      - name: routes
+      - name: deliveries
+      - name: delivery_events
+
+models:
+  - name: stg_delivery_events
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: delivery_id
+        tests: [not_null]
+      - name: event_type
+        tests:
+          - accepted_values:
+              values: ['ORDER_CREATED','PICKUP','IN_TRANSIT','LOCATION_UPDATE','ARRIVED_AT_HUB','OUT_FOR_DELIVERY','DELIVERED','DELAY_DETECTED','CANCELLED']
+  - name: stg_deliveries
+    columns:
+      - name: delivery_id
+        tests: [unique, not_null]
+      - name: delivery_status
+        tests:
+          - accepted_values:
+              values: ['CREATED','PICKED_UP','IN_TRANSIT','OUT_FOR_DELIVERY','DELIVERED','CANCELLED']
+  - name: fact_delivery
+    columns:
+      - name: delivery_id
+        tests: [unique, not_null]
+      - name: driver_key
+        tests:
+          - relationships:
+              to: ref('dim_driver')
+              field: driver_key
